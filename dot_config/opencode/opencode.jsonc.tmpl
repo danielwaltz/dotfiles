@@ -1,8 +1,19 @@
+{{- $hosts := includeTemplate "host-data" . | fromJson -}}
+{{- $hostname := .chezmoi.hostname -}}
+{{- $host := get $hosts $hostname | default dict -}}
+{{- $shortHost := get $hosts (first (splitList "." $hostname)) | default dict -}}
+{{- $reviewerModel := get $host "autoreviewer_model" | default (get $shortHost "autoreviewer_model") -}}
 {
   "$schema": "https://opencode.ai/config.json",
   "update": "disable",
   "disabled_providers": ["opencode"],
-  "plugins": ["opencode-models-discovery@latest"],
+  "plugins": [
+    "opencode-models-discovery",
+    {
+      "package": "opencode-auto-permissions"{{ if $reviewerModel }},
+      "options": { "model": {{ $reviewerModel | toJson }} }{{ end }}
+    }
+  ],
   "permissions": [
     { "action": "read", "resource": "*", "effect": "allow" },
     { "action": "edit", "resource": "*", "effect": "allow" },
