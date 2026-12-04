@@ -91,7 +91,7 @@ function cleanup() {
 
   if command -v docker &> /dev/null; then
     echo '\e[32m\xee\x9e\xb0 docker'
-    docker system prune -f
+    docker system prune -af
   fi
 
   echo '\e[32m\xef\x83\xbc brew'
