@@ -3,6 +3,7 @@
 {{- $host := get $hosts $hostname | default dict -}}
 {{- $shortHost := get $hosts (first (splitList "." $hostname)) | default dict -}}
 {{- $reviewerModel := get $host "autoreviewer_model" | default (get $shortHost "autoreviewer_model") -}}
+{{- $model := get $host "default_model" | default (get $shortHost "default_model") | default "lemonade/Qwen4-35B-A3B" -}}
 {
   "$schema": "https://opencode.ai/config.json",
   "update": "disable",
@@ -50,7 +51,7 @@
     { "action": "shell", "resource": "which *", "effect": "allow" },
     { "action": "shell", "resource": "xargs *", "effect": "allow" },
   ],
-  "model": "lemonade/Qwen4-35B-A3B",
+  "model": {{ $model | toJson }},
   "providers": {
     "lemonade": {
       "name": "Lemonade",
