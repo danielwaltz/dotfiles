@@ -10,7 +10,7 @@
     {{- fail (printf "hosts.toml: hosts.%s must be a table" $host) -}}
   {{- end -}}
   {{- range $field, $value := $profile -}}
-    {{- if not (has $field (list "autocomplete_model" "autoreviewer_model" "default_model" "default_profile" "vault_name")) -}}
+    {{- if not (has $field (list "autocomplete_model" "autoreviewer_model" "default_model" "default_profile" "local_model_endpoint" "vault_name")) -}}
       {{- fail (printf "hosts.toml: unknown field hosts.%s.%s" $host $field) -}}
     {{- end -}}
     {{- if not (kindIs "string" $value) -}}
