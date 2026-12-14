@@ -13,7 +13,8 @@
     {
       "package": "opencode-auto-permissions"{{ if $reviewerModel }},
       "options": { "model": {{ $reviewerModel | toJson }} }{{ end }}
-    }
+    },
+    "superpowers@git+https://github.com/obra/superpowers.git"
   ],
   "permissions": [
     { "action": "read", "resource": "*", "effect": "allow" },
