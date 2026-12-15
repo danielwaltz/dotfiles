@@ -3,7 +3,7 @@
 {{- $host := get $hosts $hostname | default dict -}}
 {{- $shortHost := get $hosts (first (splitList "." $hostname)) | default dict -}}
 {{- $reviewerModel := get $host "autoreviewer_model" | default (get $shortHost "autoreviewer_model") -}}
-{{- $model := get $host "default_model" | default (get $shortHost "default_model") | default "local/Qwen4-35B-A3B" -}}
+{{- $model := get $host "default_model" | default (get $shortHost "default_model") | default "gateway/Lemonade/Qwen4-35B-A3B" -}}
 {{- $localModelEndpoint := get $host "model_gateway_endpoint" | default (get $shortHost "model_gateway_endpoint") | default "http://theserver:4200/openai/v1" -}}
 {
   "$schema": "https://opencode.ai/config.json",
