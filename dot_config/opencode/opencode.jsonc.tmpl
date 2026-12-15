@@ -4,7 +4,7 @@
 {{- $shortHost := get $hosts (first (splitList "." $hostname)) | default dict -}}
 {{- $reviewerModel := get $host "autoreviewer_model" | default (get $shortHost "autoreviewer_model") -}}
 {{- $model := get $host "default_model" | default (get $shortHost "default_model") | default "local/Qwen4-35B-A3B" -}}
-{{- $localModelEndpoint := get $host "local_model_endpoint" | default (get $shortHost "local_model_endpoint") | default "http://thebeast:13305/v1" -}}
+{{- $localModelEndpoint := get $host "local_model_endpoint" | default (get $shortHost "local_model_endpoint") | default "http://theserver:4200/openai/v1" -}}
 {
   "$schema": "https://opencode.ai/config.json",
   "update": "disable",
@@ -64,13 +64,10 @@
           "enabled": true,
           "modelInfoFormat": "llama-swap",
           "smartModelName": true,
-          "models": {
-            "excludeBy": [{ "field": "id", "match": "GGUF" }],
-          },
         },
       },
       "models": {
-        "Qwen4-35B-A3B": {
+        "Qwen4 35B A3B": {
           "reasoning": true,
           "variants": [
             { "id": "off", "settings": { "reasoningEffort": "off" } },
@@ -79,7 +76,7 @@
             { "id": "xhigh", "settings": { "reasoningEffort": "xhigh" } },
           ],
         },
-        "Qwen4-35B-A3B-Abliterated": {
+        "Qwen4 35B A3B Abliterated": {
           "reasoning": true,
           "variants": [
             { "id": "off", "settings": { "reasoningEffort": "off" } },
