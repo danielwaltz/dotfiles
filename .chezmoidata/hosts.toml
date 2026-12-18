@@ -1,12 +1,12 @@
 [hosts.mosermacbookpro]
 autocomplete_model = "openai/gpt-6-luna"
 autoreviewer_model = "openai/gpt-6-luna"
-default_model = "openai/gpt-6.2-sol"
+default_model = "openai/gpt-6.3-astra"
 vault_name = "Work"
 
 [hosts.LSA4398]
 autocomplete_model = "openai/gpt-6-luna"
 autoreviewer_model = "openai/gpt-6-luna"
-default_model = "openai/gpt-6.2-sol"
+default_model = "openai/gpt-6.3-astra"
 model_gateway_endpoint = "http://192.168.1.200:4200/openai/v1"
 vault_name = "Work"
